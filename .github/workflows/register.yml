@@ -1,0 +1,20 @@
+name: register commands
+on:
+  push:
+    branches: [main]
+    paths: [src/register.cljs]
+  workflow_dispatch:
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run register
+        env:
+          DISCORD_APP_ID: ${{ secrets.DISCORD_APP_ID }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}

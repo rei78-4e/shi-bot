@@ -1,0 +1,6 @@
+/.clj-kondo/.cache/v1
+/.direnv
+/.lsp/.cache
+/dist
+/node_modules
+/.envrc

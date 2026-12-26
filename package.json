@@ -1,0 +1,14 @@
+{
+  "name": "bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "squint compile",
+    "register": "npm run build && node --env-file-if-exists=.dev.vars dist/register.mjs"
+  },
+  "dependencies": {
+    "discord-interactions": "^4.4.0",
+    "squint-cljs": "^0.16.220",
+    "string-width": "^9.0.0"
+  }
+}
