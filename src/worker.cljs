@@ -23,7 +23,7 @@
           (fmt [s]
             (let [w (longest-line-length s)
                   l      (+ w (mod w 2))
-                  decoed (deco (+ 1 (/ l 2)))
+                  decoed (deco (+ 2 (/ l 2)))
                   ws (fn [s l] (str-rep " " (- l (string-width s))))]
               (str (:top decoed)
                    "\n"
