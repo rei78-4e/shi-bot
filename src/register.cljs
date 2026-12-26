@@ -7,7 +7,7 @@
    (js/fetch (str "https://discord.com/api/v10/applications/"
                   (.-DISCORD_APP_ID env) "/commands")
              {:method "PUT"
-              :headers {"Content-type" "aplication/json"
+              :headers {"Content-type" "application/json"
                         "Authorization" (str "Bot " (.-DISCORD_TOKEN env))}
               :body (js/JSON.stringify [{:name "ping" :description "resp pong!"}
                                         {:name "shi"  :description "突然の死!"
