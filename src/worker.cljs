@@ -21,13 +21,14 @@
             {:top    (str "＿" (str-rep "人" l) "＿")
              :bottom (str "￣" (str-rep "Y^" l) "￣")})
           (fmt [s]
-            (let [l (longest-line-length s)
-                  decoed (deco l)
+            (let [w (longest-line-length s)
+                  l      (+ w (mod w 2))
+                  decoed (deco (+ 1 (/ l 2)))
                   ws (fn [s l] (str-rep " " (- l (string-width s))))]
               (str (:top decoed)
                    "\n"
                    (->> (str/split-lines s)
-                        (map #(str "＞ " % (ws % (longest-line-length s)) " ＜"))
+                        (map #(str "＞　" % (ws % l) "　＜"))
                         (str/join "\n"))
                    "\n"
                    (:bottom decoed))))]
