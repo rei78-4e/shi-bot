@@ -18,8 +18,8 @@
                         :else (helper s (- n 1) (str acc s))))]
               (helper s n "")))
           (deco [l]
-            {:top (str-rep "人" l)
-             :bottom (str-rep "Y^" l)})
+            {:top    (str "＿" (str-rep "人" l) "＿")
+             :bottom (str "￣" (str-rep "Y^" l) "￣")})
           (fmt [s]
             (let [l (longest-line-length s)
                   decoed (deco l)
@@ -27,7 +27,7 @@
               (str (:top decoed)
                    "\n"
                    (->> (str/split-lines s)
-                        (map #(str "＞" % (ws % (longest-line-length s)) "＜"))
+                        (map #(str "＞ " % (ws % (longest-line-length s)) " ＜"))
                         (str/join "\n"))
                    "\n"
                    (:bottom decoed))))]
