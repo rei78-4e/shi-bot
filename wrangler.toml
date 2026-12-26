@@ -1,4 +1,4 @@
-name = "bot"
+name = "shi-bot"
 main = "dist/worker.mjs"
 compatibility_date = "2026-12-01"
 routes = [{ pattern = "bot.rei78.cc", custom_domain = true }]
