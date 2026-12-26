@@ -4,7 +4,7 @@
 
 (def res
   (js-await
-   (js/fetch (str "https://discord.com/api/v10/applications"
+   (js/fetch (str "https://discord.com/api/v10/applications/"
                   (.-DISCORD_APP_ID env) "/commands")
              {:method "PUT"
               :headers {"Content-type" "aplication/json"
